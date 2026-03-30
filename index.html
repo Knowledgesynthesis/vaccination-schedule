@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Childhood Vaccination Schedules — CDC vs AAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-bg: #FAFAF7;
+  --c-surface: #FFFFFF;
+  --c-surface-alt: #F3F1EC;
+  --c-text: #1A1A18;
+  --c-text-secondary: #5C5B56;
+  --c-text-tertiary: #8A8985;
+  --c-border: #E2E0DA;
+  --c-border-dark: #C8C6BF;
+  --c-accent: #1B6B4A;
+  --c-accent-light: #E8F5EE;
+  --c-accent-muted: #2D8E65;
+  --c-red: #C0392B;
+  --c-red-light: #FDEDEB;
+  --c-red-text: #922B20;
+  --c-amber: #B8860B;
+  --c-amber-light: #FFF8E7;
+  --c-amber-text: #8B6508;
+  --c-blue: #2471A3;
+  --c-blue-light: #EBF5FB;
+  --c-blue-text: #1A5276;
+  --c-teal-dark: #145A3C;
+  --c-quiz-correct: #27AE60;
+  --c-quiz-wrong: #E74C3C;
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,250,247,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-border);
+  padding: 0 2rem;
+}
+nav .nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; gap: 2rem;
+  height: 56px;
+}
+nav .nav-brand {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 15px;
+  color: var(--c-accent);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+nav .nav-links { display: flex; gap: 0.25rem; overflow-x: auto; }
+nav .nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--c-text-secondary);
+  text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+nav .nav-links a:hover { background: var(--c-surface-alt); color: var(--c-text); }
+
+/* ── HERO ── */
+.hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 70% at 0% 55%, rgba(27,107,74,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 55% at 100% 0%, rgba(36,113,163,0.05) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-label {
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c-accent);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-label::before {
+  content: ''; display: block;
+  width: 28px; height: 2px;
+  background: var(--c-accent);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 700; line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--c-text);
+  max-width: 800px;
+  margin-bottom: 1.25rem;
+}
+.hero p {
+  font-size: 1.1rem; color: var(--c-text-secondary);
+  max-width: 640px; line-height: 1.7;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px; background: var(--c-border);
+  border: 1px solid var(--c-border);
+  border-radius: 12px; overflow: hidden;
+  margin-top: 2.5rem;
+}
+.hero-stat {
+  background: var(--c-surface);
+  padding: 1.25rem 1.5rem;
+}
+.hero-stat .stat-number {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700;
+  line-height: 1;
+}
+.hero-stat .stat-number.green { color: var(--c-accent); }
+.hero-stat .stat-number.red { color: var(--c-red); }
+.hero-stat .stat-label {
+  font-size: 13px; color: var(--c-text-secondary);
+  margin-top: 4px;
+}
+
+/* ── SECTIONS ── */
+section { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+.section-header {
+  display: flex; align-items: baseline;
+  gap: 1rem; margin-bottom: 2rem;
+  border-bottom: 2px solid var(--c-text);
+  padding-bottom: 0.75rem;
+  position: relative; overflow: hidden;
+}
+.section-number {
+  font-family: var(--font-display);
+  font-size: 5.5rem; font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--c-border-dark);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  position: absolute;
+  right: 0; bottom: -0.25rem;
+  opacity: 0.45;
+  user-select: none; pointer-events: none;
+  z-index: 0;
+}
+.section-title { position: relative; z-index: 1; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.section-intro {
+  font-size: 1.05rem; color: var(--c-text-secondary);
+  max-width: 700px; margin-bottom: 2rem; line-height: 1.75;
+}
+
+/* ── COMPARISON TABLE ── */
+.comparison-table-wrap {
+  border: 1px solid var(--c-border);
+  border-radius: 12px; overflow: clip;
+  background: var(--c-surface);
+}
+.comparison-table {
+  width: 100%; border-collapse: collapse;
+}
+.comparison-table thead th {
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--c-text-secondary);
+  background: var(--c-surface-alt);
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--c-border);
+  position: sticky; top: 56px;
+  z-index: 10;
+}
+.comparison-table thead th:first-child { width: 17%; }
+.comparison-table tbody td {
+  padding: 16px; font-size: 14px;
+  border-bottom: 1px solid var(--c-border);
+  vertical-align: top; line-height: 1.6;
+}
+.comparison-table tbody tr:last-child td { border-bottom: none; }
+.comparison-table tbody tr:hover { background: rgba(0,0,0,0.015); }
+.vaccine-name {
+  font-weight: 600; font-size: 14px;
+  color: var(--c-text);
+}
+.badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 100px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.badge-red { background: var(--c-red-light); color: var(--c-red-text); }
+.badge-amber { background: var(--c-amber-light); color: var(--c-amber-text); }
+.badge-green { background: var(--c-accent-light); color: var(--c-teal-dark); }
+.badge-blue { background: var(--c-blue-light); color: var(--c-blue-text); }
+td .cell-tag {
+  display: block; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+td .cdc-tag { color: var(--c-red-text); }
+td .aap-tag { color: var(--c-accent); }
+
+/* mobile-friendly two-column comparison */
+.cdc-cell { background: rgba(192,57,43,0.03); }
+.aap-cell { background: rgba(27,107,74,0.03); }
+.row-diverge .cdc-cell { background: rgba(192,57,43,0.07); }
+.row-diverge .aap-cell { background: rgba(27,107,74,0.07); }
+.row-diverge td:first-child { border-left: 3px solid var(--c-red); }
+.row-partial .cdc-cell { background: rgba(184,134,11,0.06); }
+.row-partial .aap-cell { background: rgba(27,107,74,0.06); }
+.row-partial td:first-child { border-left: 3px solid var(--c-amber); }
+
+/* ── AAP SCHEDULE (TIMELINE) ── */
+.schedule-grid {
+  display: grid; gap: 0;
+  border: 1px solid var(--c-border);
+  border-radius: 12px; overflow: hidden;
+}
+.age-band {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  border-bottom: 1px solid var(--c-border);
+}
+.age-band:last-child { border-bottom: none; }
+.age-band-major .age-label-cell {
+  background: var(--c-accent-light);
+  border-right-color: var(--c-accent-muted);
+}
+.age-band-major .age-label { color: var(--c-accent); }
+.age-label-cell {
+  padding: 16px 20px 16px 38px;
+  background: var(--c-surface-alt);
+  border-right: 1px solid var(--c-border);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.age-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--c-text);
+}
+.age-sublabel {
+  font-size: 12px; color: var(--c-text-tertiary);
+  margin-top: 2px;
+}
+.age-vaccines {
+  padding: 14px 20px;
+  background: var(--c-surface);
+  display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center;
+}
+.vax-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; font-weight: 600;
+  padding: 6px 14px; border-radius: 8px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  transition: transform 0.15s;
+  cursor: default;
+}
+.vax-chip:hover { transform: translateY(-1px); }
+.vax-chip .chip-dose {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 400;
+  color: var(--c-text-tertiary);
+}
+.vax-chip.tooltip-trigger::after {
+  content: 'i';
+  font-style: italic;
+  font-size: 9px;
+  font-weight: 700;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  margin-left: 2px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.vax-chip.routine { border-color: #B5D6A7; background: #F1F8ED; color: #2E6B1E; }
+.vax-chip.catch-up { border-color: #F5D89A; background: #FFFCF0; color: #8B6508; }
+.vax-chip.annual { border-color: #A3CEE8; background: #EEF6FC; color: #1A5276; }
+
+/* ── KEY / LEGEND ── */
+.legend {
+  display: flex; gap: 1.5rem; flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--c-text-secondary);
+}
+.legend-dot {
+  width: 14px; height: 14px;
+  border-radius: 4px; border: 1px solid;
+}
+
+/* ── NOTES CALLOUT ── */
+.callout {
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  margin: 2rem 0;
+  font-size: 14px; line-height: 1.7;
+}
+.callout-green {
+  background: var(--c-accent-light);
+  border-left: 4px solid var(--c-accent);
+  color: var(--c-teal-dark);
+}
+.callout-blue {
+  background: var(--c-blue-light);
+  border-left: 4px solid var(--c-blue);
+  color: var(--c-blue-text);
+}
+.callout strong { font-weight: 600; }
+
+/* ── QUIZ ── */
+.quiz-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.25rem;
+}
+.quiz-q-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 500;
+  color: var(--c-accent);
+  margin-bottom: 6px;
+}
+.quiz-question {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 600;
+  margin-bottom: 1rem; line-height: 1.5;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 8px;
+  border: 1px solid var(--c-border);
+  cursor: pointer; font-size: 14px;
+  transition: all 0.2s;
+  background: var(--c-surface);
+}
+.quiz-option:hover { border-color: var(--c-border-dark); background: var(--c-surface-alt); }
+.quiz-option .opt-letter {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 500;
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  background: var(--c-surface-alt);
+  color: var(--c-text-secondary);
+  flex-shrink: 0;
+}
+.quiz-option.selected { border-color: var(--c-blue); background: var(--c-blue-light); }
+.quiz-option.selected .opt-letter { background: var(--c-blue); color: #fff; }
+.quiz-option.correct { border-color: var(--c-quiz-correct); background: #EAFAF1; }
+.quiz-option.correct .opt-letter { background: var(--c-quiz-correct); color: #fff; }
+.quiz-option.wrong { border-color: var(--c-quiz-wrong); background: #FDEDEC; }
+.quiz-option.wrong .opt-letter { background: var(--c-quiz-wrong); color: #fff; }
+.quiz-option.disabled { pointer-events: none; opacity: 0.7; }
+.quiz-option.disabled.correct { opacity: 1; }
+.quiz-feedback {
+  margin-top: 12px; padding: 12px 16px;
+  border-radius: 8px; font-size: 13px; line-height: 1.6;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct-fb { background: #EAFAF1; color: #1E7E4A; border: 1px solid #A9DFBF; }
+.quiz-feedback.wrong-fb { background: #FDEDEC; color: #C0392B; border: 1px solid #F5B7B1; }
+
+.quiz-score-bar {
+  margin-top: 2rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  display: none; text-align: center;
+}
+.quiz-score-bar .score-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 700;
+}
+.quiz-actions { margin-top: 1.5rem; text-align: center; }
+.btn-check {
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 600;
+  padding: 12px 32px; border-radius: 8px;
+  border: none; cursor: pointer;
+  background: var(--c-accent); color: #fff;
+  transition: all 0.2s;
+}
+.btn-check:hover { background: var(--c-teal-dark); }
+.btn-reset {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 500;
+  padding: 10px 24px; border-radius: 8px;
+  border: 1px solid var(--c-border);
+  cursor: pointer; background: var(--c-surface);
+  color: var(--c-text-secondary);
+  margin-left: 8px;
+  transition: all 0.2s;
+}
+.btn-reset:hover { background: var(--c-surface-alt); }
+
+/* ── TOOLTIP ── */
+.tooltip-trigger {
+  cursor: help;
+}
+.tooltip-underline {
+  text-decoration: underline dashed var(--c-blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+#global-tooltip {
+  display: none;
+  position: fixed;
+  width: 260px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-dark);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--c-text-secondary);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  text-transform: none;
+  letter-spacing: 0;
+  z-index: 9999;
+  pointer-events: none;
+  white-space: pre-line;
+  width: 280px;
+}
+#global-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--c-border-dark);
+}
+#global-tooltip::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--c-surface);
+  z-index: 1;
+  margin-top: -1px;
+}
+
+/* ── VISUAL ENHANCEMENTS ── */
+
+/* Table column header coloring */
+.comparison-table thead th:nth-child(2) {
+  background: rgba(192,57,43,0.07);
+}
+.comparison-table thead th:nth-child(3) {
+  background: rgba(27,107,74,0.07);
+}
+
+/* Full-row hover */
+.comparison-table tbody td { transition: background 0.12s ease; }
+.comparison-table tbody tr:hover > td { background: rgba(0,0,0,0.025) !important; }
+
+/* Age-band timeline connector */
+.age-label-cell::before {
+  content: '';
+  position: absolute;
+  left: 16px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--c-border-dark);
+  z-index: 0;
+}
+.age-band:first-child .age-label-cell::before { top: 50%; }
+.age-band:last-child  .age-label-cell::before { bottom: 50%; }
+.age-label-cell::after {
+  content: '';
+  position: absolute;
+  left: 11px; top: 50%;
+  transform: translateY(-50%);
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--c-surface-alt);
+  border: 2px solid var(--c-border-dark);
+  z-index: 1;
+}
+.age-band-major .age-label-cell::after {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  width: 14px; height: 14px;
+  left: 10px;
+  box-shadow: 0 0 0 3px rgba(27,107,74,0.18);
+}
+
+/* Disease category dot system */
+.vax-chip[data-cat="hepatitis"]     { --cat-c: #B45309; }
+.vax-chip[data-cat="respiratory"]   { --cat-c: #1D4ED8; }
+.vax-chip[data-cat="bacterial"]     { --cat-c: #64748B; }
+.vax-chip[data-cat="enteric"]       { --cat-c: #0D9488; }
+.vax-chip[data-cat="viral"]         { --cat-c: #7C3AED; }
+.vax-chip[data-cat="meningococcal"] { --cat-c: #DC2626; }
+.vax-chip[data-cat="hpv"]           { --cat-c: #BE185D; }
+.vax-chip[data-cat]::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cat-c);
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* Category legend */
+.cat-legend {
+  display: flex; flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+  align-items: center;
+  font-size: 12px; color: var(--c-text-secondary);
+  margin-bottom: 1.5rem;
+  padding: 10px 14px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+}
+.cat-legend-label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--c-text-tertiary);
+}
+.cat-item { display: flex; align-items: center; gap: 5px; }
+.cat-item::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--cat-c);
+  flex-shrink: 0;
+}
+.cat-item[data-cat="hepatitis"]     { --cat-c: #B45309; }
+.cat-item[data-cat="respiratory"]   { --cat-c: #1D4ED8; }
+.cat-item[data-cat="bacterial"]     { --cat-c: #64748B; }
+.cat-item[data-cat="enteric"]       { --cat-c: #0D9488; }
+.cat-item[data-cat="viral"]         { --cat-c: #7C3AED; }
+.cat-item[data-cat="meningococcal"] { --cat-c: #DC2626; }
+.cat-item[data-cat="hpv"]           { --cat-c: #BE185D; }
+
+/* ── FOOTER ── */
+footer {
+  max-width: 1100px; margin: 0 auto;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--c-border);
+  font-size: 12px; color: var(--c-text-tertiary);
+  line-height: 1.8;
+}
+footer a { color: var(--c-text-secondary); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav .nav-inner { gap: 1rem; }
+  .hero { padding: 3rem 1.25rem 2rem; }
+  section { padding: 2rem 1.25rem; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .age-band { grid-template-columns: 110px 1fr; }
+  .age-label-cell { padding: 12px 12px 12px 32px; }
+  .age-label { font-size: 0.9rem; }
+  .comparison-table thead th,
+  .comparison-table tbody td { padding: 12px 10px; font-size: 13px; }
+  .quiz-card { padding: 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .age-band { grid-template-columns: 1fr; }
+  .age-label-cell { border-right: none; border-bottom: 1px solid var(--c-border); padding: 12px; }
+  .age-label-cell::before, .age-label-cell::after { display: none; }
+}
+
+/* ── PRINT ── */
+@media print {
+  nav { display: none; }
+  .hero { padding-top: 1rem; }
+  .comparison-table thead th { position: static; }
+  .quiz-option { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">2026 Vaccine Schedules</div>
+    <div class="nav-links">
+      <a href="#comparison">CDC vs AAP</a>
+      <a href="#schedule">AAP Schedule</a>
+
+      <a href="#quiz">Knowledge Check</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-label">Educational Resource &middot; 2026</div>
+  <h1>Understanding the 2026 Childhood Vaccination Schedules</h1>
+  <p style="font-size: 1rem; font-weight: 600; color: var(--c-text-secondary); margin-bottom: 1.25rem;">Bashar Hasan, MD</p>
+  <p>For the first time in decades, the CDC and AAP have published separate childhood immunization schedules. This resource explains the differences and provides a clear overview of the AAP-recommended schedule for clinical education.</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-number green">18</div>
+      <div class="stat-label">Diseases covered by<br>AAP routine schedule</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-number red">11</div>
+      <div class="stat-label">Diseases in CDC<br>routine schedule</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-number" style="color:var(--c-amber)">7</div>
+      <div class="stat-label">Vaccines where schedules<br>disagree on recommendation</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-number" style="color:var(--c-blue)"><span class="tooltip-trigger tooltip-underline" data-tooltip="Source: AAP's HealthyChildren.org — more than 230 organizations expressed support for the AAP recommended immunization schedule. Of these, 12 medical associations and health care organizations formally endorsed it, including the American Medical Association, the American Academy of Family Physicians, and the Infectious Diseases Society of America.">230+</span></div>
+      <div class="stat-label">Organizations expressing<br>support for the AAP schedule</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ SECTION 1: COMPARISON ═══════════ -->
+<section id="comparison">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Where the Schedules Diverge</h2>
+  </div>
+  <p class="section-intro">On January 5, 2026, the CDC reduced routine childhood vaccine recommendations from 17 diseases to 11, moving several vaccines to "high-risk only" or "shared clinical decision-making" (SCDM) categories. The AAP maintained all prior routine recommendations. Below is a vaccine-by-vaccine comparison.</p>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#FDEDEB; border-color:#E6B0AA;"></div> Major disagreement</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FFF8E7; border-color:#F5D89A;"></div> Partial difference</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#E8F5EE; border-color:#A9DFBF;"></div> Aligned</div>
+  </div>
+
+  <div class="comparison-table-wrap">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Vaccine</th>
+          <th>CDC 2026</th>
+          <th>AAP 2026</th>
+          <th style="text-align:center;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-diverge">
+          <td><span class="vaccine-name">Hepatitis B</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">High-risk + SCDM</span>
+            Birth dose only for HBsAg+ / unknown-status mothers. For HBsAg&minus; mothers: shared decision-making; first dose no earlier than 2 months.
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; All Children</span>
+            Universal birth dose for <strong>all</strong> newborns. Standard 3-dose series at birth, 1 month, and 6 months regardless of maternal status.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-red">Diverge</span></td>
+        </tr>
+        <tr class="row-diverge">
+          <td><span class="vaccine-name">Hepatitis A</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">High-risk + SCDM</span>
+            High-risk only (e.g., international travel to endemic areas). Shared decision-making for routine use in other children.
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; All Children</span>
+            Universal 2-dose series for all children starting at 12&ndash;23 months.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-red">Diverge</span></td>
+        </tr>
+        <tr class="row-diverge">
+          <td><span class="vaccine-name">Rotavirus</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">SCDM Only</span>
+            No longer universally recommended. Available through shared clinical decision-making.
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; All Infants</span>
+            RV1 (2-dose) or RV5 (3-dose) series beginning at 2 months for all infants.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-red">Diverge</span></td>
+        </tr>
+        <tr class="row-diverge">
+          <td><span class="vaccine-name">Influenza</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">SCDM Only</span>
+            No longer universally recommended. Available through shared clinical decision-making.
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; Annual</span>
+            Annual vaccination for <strong>all</strong> children &ge;6 months. Two doses the first year for those receiving influenza vaccine for the first time.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-red">Diverge</span></td>
+        </tr>
+        <tr class="row-diverge">
+          <td><span class="vaccine-name">COVID-19</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">SCDM Only</span>
+            No longer universally recommended. Available through shared clinical decision-making.
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; Annual</span>
+            Routine for all eligible children &ge;6 months of age.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-red">Diverge</span></td>
+        </tr>
+        <tr class="row-diverge">
+          <td><span class="vaccine-name">RSV (mAb)</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">High-risk</span>
+            1 dose for infants whose mother did <em>not</em> receive RSV vaccine during pregnancy. 2nd dose for high-risk infants only (e.g., chronic lung disease).
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; All Infants</span>
+            Recommended for <strong>all</strong> infants in their first RSV season. Additional doses for high-risk children in subsequent seasons.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-red">Diverge</span></td>
+        </tr>
+        <tr class="row-diverge">
+          <td><span class="vaccine-name">Meningococcal ACWY</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">High-risk + SCDM</span>
+            Routine adolescent doses (11&ndash;12 yr and 16 yr booster) moved to shared decision-making. High-risk groups only for infant/child series.
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; All Adolescents</span>
+            Routine 1st dose at 11&ndash;12 years with booster at 16 years. High-risk infant/child series also recommended.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-red">Diverge</span></td>
+        </tr>
+        <tr class="row-partial">
+          <td><span class="vaccine-name">HPV</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag cdc-tag">Routine &mdash; 1 Dose</span>
+            Recommended for all children, but reduced to <strong>1 dose only</strong> (no FDA-approved 1-dose regimen exists).
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag aap-tag">Routine &mdash; 2 or 3 Doses</span>
+            2-dose series if initiated at ages 9&ndash;14; 3-dose series if started at &ge;15 years.
+          </td>
+          <td style="text-align:center;"><span class="badge badge-amber">Partial</span></td>
+        </tr>
+        <tr>
+          <td><span class="vaccine-name">Meningococcal B</span></td>
+          <td class="cdc-cell">
+            <span class="cell-tag" style="color:var(--c-blue-text);">High-risk + SCDM</span>
+            High-risk groups + SCDM for adolescents 16&ndash;23 yr.
+          </td>
+          <td class="aap-cell">
+            <span class="cell-tag" style="color:var(--c-blue-text);">High-risk + SCDM</span>
+            High-risk groups + SCDM for adolescents 16&ndash;23 yr (preferred 16&ndash;18).
+          </td>
+          <td style="text-align:center;"><span class="badge badge-green">Aligned</span></td>
+        </tr>
+        <tr>
+          <td colspan="4" style="padding:10px 16px; background:var(--c-surface-alt); font-size:13px; font-weight:600; color:var(--c-text-secondary); text-transform:uppercase; letter-spacing:0.04em;">
+            Vaccines recommended as routine by both schedules
+          </td>
+        </tr>
+        <tr>
+          <td><span class="vaccine-name">DTaP / Tdap</span></td>
+          <td colspan="2" style="text-align:center; color:var(--c-text-secondary); font-size:14px;">5-dose DTaP series (2, 4, 6, 15&ndash;18 mo, 4&ndash;6 yr) + Tdap booster at 11&ndash;12 yr</td>
+          <td style="text-align:center;"><span class="badge badge-green">Aligned</span></td>
+        </tr>
+        <tr>
+          <td><span class="vaccine-name">Hib</span></td>
+          <td colspan="2" style="text-align:center; color:var(--c-text-secondary); font-size:14px;">3- or 4-dose series depending on product used</td>
+          <td style="text-align:center;"><span class="badge badge-green">Aligned</span></td>
+        </tr>
+        <tr>
+          <td><span class="vaccine-name">PCV (Pneumococcal)</span></td>
+          <td colspan="2" style="text-align:center; color:var(--c-text-secondary); font-size:14px;">4-dose series at 2, 4, 6, and 12&ndash;15 months (PCV15 or PCV20)</td>
+          <td style="text-align:center;"><span class="badge badge-green">Aligned</span></td>
+        </tr>
+        <tr>
+          <td><span class="vaccine-name">IPV (Polio)</span></td>
+          <td colspan="2" style="text-align:center; color:var(--c-text-secondary); font-size:14px;">4-dose series at 2, 4, 6&ndash;18 months, and 4&ndash;6 years</td>
+          <td style="text-align:center;"><span class="badge badge-green">Aligned</span></td>
+        </tr>
+        <tr>
+          <td><span class="vaccine-name">MMR</span></td>
+          <td colspan="2" style="text-align:center; color:var(--c-text-secondary); font-size:14px;">2-dose series at 12&ndash;15 months and 4&ndash;6 years</td>
+          <td style="text-align:center;"><span class="badge badge-green">Aligned</span></td>
+        </tr>
+        <tr>
+          <td><span class="vaccine-name">Varicella</span></td>
+          <td colspan="2" style="text-align:center; color:var(--c-text-secondary); font-size:14px;">2-dose series at 12&ndash;15 months and 4&ndash;6 years</td>
+          <td style="text-align:center;"><span class="badge badge-green">Aligned</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 2: AAP SCHEDULE ═══════════ -->
+<section id="schedule">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">AAP 2026 Recommended Schedule at a Glance</h2>
+  </div>
+  <p class="section-intro">The AAP schedule groups vaccines by the age at which each dose should be given. All vaccines below are recommended as routine for every child unless otherwise noted. This view is organized by age group for quick clinical reference.</p>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#F1F8ED; border-color:#B5D6A7;"></div> Routine dose</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FFFCF0; border-color:#F5D89A;"></div> Range / catch-up window</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#EEF6FC; border-color:#A3CEE8;"></div> Annual / seasonal</div>
+  </div>
+  <div class="cat-legend">
+    <span class="cat-legend-label">Vaccine category</span>
+    <span class="cat-item" data-cat="hepatitis">Hepatitis</span>
+    <span class="cat-item" data-cat="respiratory">Respiratory</span>
+    <span class="cat-item" data-cat="bacterial">Bacterial</span>
+    <span class="cat-item" data-cat="enteric">Enteric / GI</span>
+    <span class="cat-item" data-cat="viral">Viral</span>
+    <span class="cat-item" data-cat="meningococcal">Meningococcal</span>
+    <span class="cat-item" data-cat="hpv">HPV</span>
+  </div>
+
+  <div class="schedule-grid">
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">Birth</div>
+        <div class="age-sublabel">Within 24 hours</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="hepatitis">HepB <span class="chip-dose">1st</span></span>
+        <span class="vax-chip routine tooltip-trigger" data-cat="respiratory" data-tooltip="Indicated if mother did not receive RSV vaccine ≥14 days before delivery, vaccine status is unknown, or infant was born <14 days after vaccination.&#10;&#10;Born during RSV season: 1 dose nirsevimab or clesrovimab within 1 week of birth.&#10;Born outside RSV season: 1 dose shortly before or during the season.&#10;&#10;If mother vaccinated ≥14 days before delivery: not needed, but may be considered at provider discretion.&#10;&#10;Prolonged hospitalization discharged Oct–Mar: immunize shortly before or after discharge.&#10;Post-cardiac bypass surgery: 1 additional dose after surgery.">RSV mAb <span class="chip-dose">during RSV season</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">1 Month</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip catch-up" data-cat="hepatitis">HepB <span class="chip-dose">2nd</span></span>
+      </div>
+    </div>
+
+    <div class="age-band age-band-major">
+      <div class="age-label-cell">
+        <div class="age-label">2 Months</div>
+        <div class="age-sublabel">Major visit</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="bacterial">DTaP <span class="chip-dose">1st</span></span>
+        <span class="vax-chip routine" data-cat="viral">IPV <span class="chip-dose">1st</span></span>
+        <span class="vax-chip routine" data-cat="bacterial">Hib <span class="chip-dose">1st</span></span>
+        <span class="vax-chip routine" data-cat="bacterial">PCV <span class="chip-dose">1st</span></span>
+        <span class="vax-chip routine" data-cat="enteric">Rotavirus <span class="chip-dose">1st</span></span>
+        <span class="vax-chip catch-up" data-cat="hepatitis">HepB <span class="chip-dose">2nd</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">4 Months</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="bacterial">DTaP <span class="chip-dose">2nd</span></span>
+        <span class="vax-chip routine" data-cat="viral">IPV <span class="chip-dose">2nd</span></span>
+        <span class="vax-chip routine" data-cat="bacterial">Hib <span class="chip-dose">2nd</span></span>
+        <span class="vax-chip routine" data-cat="bacterial">PCV <span class="chip-dose">2nd</span></span>
+        <span class="vax-chip routine" data-cat="enteric">Rotavirus <span class="chip-dose">2nd</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">6 Months</div>
+        <div class="age-sublabel">Multiple doses due</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="bacterial">DTaP <span class="chip-dose">3rd</span></span>
+        <span class="vax-chip routine" data-cat="viral">IPV <span class="chip-dose">3rd</span></span>
+        <span class="vax-chip routine" data-cat="bacterial">PCV <span class="chip-dose">3rd</span></span>
+        <span class="vax-chip routine" data-cat="hepatitis">HepB <span class="chip-dose">3rd</span></span>
+        <span class="vax-chip routine tooltip-trigger" data-cat="enteric" data-tooltip="The number of doses depends on the vaccine brand:&#10;&#10;• RV1 (Rotarix): 2-dose series at 2 and 4 months&#10;• RV5 (RotaTeq): 3-dose series at 2, 4, and 6 months&#10;&#10;This 3rd dose only applies if RV5 was used.">Rotavirus <span class="chip-dose">3rd (RV5)</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">Influenza <span class="chip-dose">start annual</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">COVID-19 <span class="chip-dose">begin series</span></span>
+        <span class="vax-chip catch-up tooltip-trigger" data-cat="bacterial" data-tooltip="3rd dose at 6 months only applies to certain products:&#10;&#10;• ActHIB, Hiberix, Pentacel, Vaxelis: 4-dose series (2, 4, 6 months + booster at 12–15 months). Note: Vaxelis should not be used for the booster dose.&#10;&#10;• PedvaxHIB: 3-dose series (2 and 4 months only + booster at 12–15 months) — no 6-month dose.&#10;&#10;American Indian and Alaska Native infants: PedvaxHIB or Vaxelis preferred for the primary series.">Hib <span class="chip-dose">3rd (product-dependent)</span></span>
+      </div>
+    </div>
+
+    <div class="age-band age-band-major">
+      <div class="age-label-cell">
+        <div class="age-label">12&ndash;15 Months</div>
+        <div class="age-sublabel">1-year visit</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="viral">MMR <span class="chip-dose">1st</span></span>
+        <span class="vax-chip routine" data-cat="viral">Varicella <span class="chip-dose">1st</span></span>
+        <span class="vax-chip routine" data-cat="bacterial">PCV <span class="chip-dose">4th</span></span>
+        <span class="vax-chip routine tooltip-trigger" data-cat="bacterial" data-tooltip="Booster at 12–15 months applies to all Hib vaccine products:&#10;&#10;• ActHIB, Hiberix, Pentacel, Vaxelis primary series: this is the 4th dose.&#10;• PedvaxHIB primary series: this is the 3rd (and final) dose.&#10;&#10;Important: Vaxelis must not be used for this booster dose — use a different Hib-containing vaccine instead.">Hib <span class="chip-dose">booster</span></span>
+        <span class="vax-chip routine" data-cat="hepatitis">HepA <span class="chip-dose">1st</span></span>
+        <span class="vax-chip catch-up" data-cat="bacterial">DTaP <span class="chip-dose">4th (15&ndash;18 mo)</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">18&ndash;23 Months</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="hepatitis">HepA <span class="chip-dose">2nd (&ge;6 mo after 1st)</span></span>
+        <span class="vax-chip catch-up" data-cat="bacterial">DTaP <span class="chip-dose">4th (if not yet given)</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">Influenza <span class="chip-dose">annual</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">4&ndash;6 Years</div>
+        <div class="age-sublabel">Pre-school entry</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="bacterial">DTaP <span class="chip-dose">5th</span></span>
+        <span class="vax-chip routine" data-cat="viral">IPV <span class="chip-dose">4th</span></span>
+        <span class="vax-chip routine" data-cat="viral">MMR <span class="chip-dose">2nd</span></span>
+        <span class="vax-chip routine" data-cat="viral">Varicella <span class="chip-dose">2nd</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">Influenza <span class="chip-dose">annual</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">9&ndash;10 Years</div>
+        <div class="age-sublabel">Pre-adolescent</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="hpv">HPV <span class="chip-dose">can begin series</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">Influenza <span class="chip-dose">annual</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">COVID-19 <span class="chip-dose">annual</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">11&ndash;12 Years</div>
+        <div class="age-sublabel">Adolescent visit</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="bacterial">Tdap <span class="chip-dose">1 dose</span></span>
+        <span class="vax-chip routine" data-cat="hpv">HPV <span class="chip-dose">begin 2-dose series</span></span>
+        <span class="vax-chip routine" data-cat="meningococcal">MenACWY <span class="chip-dose">1st</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">Influenza <span class="chip-dose">annual</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">COVID-19 <span class="chip-dose">annual</span></span>
+      </div>
+    </div>
+
+    <div class="age-band">
+      <div class="age-label-cell">
+        <div class="age-label">16 Years</div>
+        <div class="age-sublabel">Booster visit</div>
+      </div>
+      <div class="age-vaccines">
+        <span class="vax-chip routine" data-cat="meningococcal">MenACWY <span class="chip-dose">booster</span></span>
+        <span class="vax-chip catch-up tooltip-trigger" data-cat="meningococcal" data-tooltip="Shared clinical decision-making:&#10;Adolescents not at increased risk, ages 16–23 years (preferred 16–18 years) — offer based on individual discussion.&#10;&#10;Special situations (high-risk groups):&#10;• Anatomic or functional asplenia (including sickle cell disease, chronic GVHD)&#10;• Persistent complement component deficiency&#10;• Complement inhibitor use (e.g., eculizumab, ravulizumab)">MenB <span class="chip-dose">SCDM (16&ndash;18 preferred)</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">Influenza <span class="chip-dose">annual</span></span>
+        <span class="vax-chip annual" data-cat="respiratory">COVID-19 <span class="chip-dose">annual</span></span>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="margin-top: 1.5rem; font-size: 12.5px; color: var(--c-text-tertiary); line-height: 1.6; border-top: 1px solid var(--c-border); padding-top: 1rem;">
+    <strong style="color: var(--c-text-secondary);">Combination vaccines:</strong> Vaxelis (DTaP-IPV-HepB-Hib) can be given at 2, 4, and 6 months, reducing the number of injections per visit. At 4 months, HepB is not separately scheduled, but the extra dose delivered through Vaxelis is safe and acceptable. It cannot be used for the 12–15 month booster — its Hib component is not sufficiently immunogenic as a booster dose; use a different Hib-containing vaccine instead.
+  </p>
+</section>
+
+<!-- ═══════════ SECTION 3: QUIZ ═══════════ -->
+<section id="quiz">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Knowledge Check</h2>
+  </div>
+  <p class="section-intro">Test your understanding of the <strong>AAP 2026 recommended schedule</strong>. Select an answer for each question, then check your results.</p>
+
+  <!-- Q1 -->
+  <div class="quiz-card" data-correct="B">
+    <div class="quiz-q-number">Question 1</div>
+    <div class="quiz-question">According to the AAP 2026 schedule, at which visit does an infant receive the greatest number of new routine vaccine doses?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="A"><span class="opt-letter">A</span> Birth</div>
+      <div class="quiz-option" data-value="B"><span class="opt-letter">B</span> 2 months</div>
+      <div class="quiz-option" data-value="C"><span class="opt-letter">C</span> 12&ndash;15 months</div>
+      <div class="quiz-option" data-value="D"><span class="opt-letter">D</span> 4&ndash;6 years</div>
+    </div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card" data-correct="C">
+    <div class="quiz-q-number">Question 2</div>
+    <div class="quiz-question">A healthy 14-year-old has never received an HPV vaccine. Per the AAP 2026 schedule, how many doses should be administered?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="A"><span class="opt-letter">A</span> 1 dose</div>
+      <div class="quiz-option" data-value="B"><span class="opt-letter">B</span> 2 doses, 6&ndash;12 months apart</div>
+      <div class="quiz-option" data-value="C"><span class="opt-letter">C</span> 2 doses if initiated at 9&ndash;14 yr; 3 doses if &ge;15 yr at first dose</div>
+      <div class="quiz-option" data-value="D"><span class="opt-letter">D</span> 3 doses always</div>
+    </div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card" data-correct="A">
+    <div class="quiz-q-number">Question 3</div>
+    <div class="quiz-question">Under the AAP 2026 schedule, which of the following is the recommended timing for the Hepatitis A vaccine series?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="A"><span class="opt-letter">A</span> 2-dose series starting at 12&ndash;23 months for all children</div>
+      <div class="quiz-option" data-value="B"><span class="opt-letter">B</span> Only for children traveling internationally</div>
+      <div class="quiz-option" data-value="C"><span class="opt-letter">C</span> Single dose at 2 years of age</div>
+      <div class="quiz-option" data-value="D"><span class="opt-letter">D</span> 3-dose series beginning at 6 months</div>
+    </div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-card" data-correct="D">
+    <div class="quiz-q-number">Question 4</div>
+    <div class="quiz-question">Per the AAP 2026 schedule, which vaccine requires a booster dose at age 16, following an initial dose at 11&ndash;12 years?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="A"><span class="opt-letter">A</span> Tdap</div>
+      <div class="quiz-option" data-value="B"><span class="opt-letter">B</span> HPV</div>
+      <div class="quiz-option" data-value="C"><span class="opt-letter">C</span> Meningococcal B</div>
+      <div class="quiz-option" data-value="D"><span class="opt-letter">D</span> Meningococcal ACWY</div>
+    </div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-actions">
+    <button class="btn-check" onclick="checkQuiz()">Check Answers</button>
+    <button class="btn-reset" onclick="resetQuiz()">Reset</button>
+  </div>
+
+  <div class="quiz-score-bar" id="scoreBar">
+    <div class="score-text" id="scoreText"></div>
+  </div>
+</section>
+
+<footer>
+  <strong>Sources:</strong> CDC Recommended Vaccinations for Children (Feb 11, 2026) &middot; AAP Recommended Childhood and Adolescent Immunization Schedule: United States, 2026 (Pediatrics, Jan 26, 2026) &middot; Analyses from AJMC, CIDRAP, KFF, and Contemporary Pediatrics.<br>
+  <strong>Disclaimer:</strong> This resource is for educational purposes only and does not replace clinical guidance. Always consult the full AAP schedule and accompanying notes for clinical decision-making.<br>
+  <span style="margin-top:4px; display:inline-block;">&copy; 2026 &middot; Educational resource compiled for clinical seminars and presentations</span>
+</footer>
+
+<script>
+// Quiz logic
+document.querySelectorAll('.quiz-option').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const card = this.closest('.quiz-card');
+    if (card.classList.contains('answered')) return;
+    card.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+const explanations = {
+  1: { correct: 'The 2-month visit is the busiest, with first doses of DTaP, IPV, Hib, PCV, and Rotavirus — plus a possible HepB dose. This makes it a critical touchpoint for initiating protection.', wrong: 'The 2-month visit has the highest density of new vaccine doses: DTaP, IPV, Hib, PCV, Rotavirus, and potentially HepB.' },
+  2: { correct: 'Correct! The AAP recommends a 2-dose series for those who start the HPV vaccine at ages 9–14, and a 3-dose series for those starting at 15 or older. This differs from the CDC\'s 2026 recommendation of a single dose.', wrong: 'The AAP recommends 2 doses for those initiating HPV vaccination at ages 9–14, and 3 doses if starting at age 15 or older.' },
+  3: { correct: 'The AAP recommends a routine 2-dose HepA series for all children, with the first dose at 12–23 months and the second dose at least 6 months later.', wrong: 'The AAP recommends HepA as a universal 2-dose series starting at 12–23 months — not limited to travelers or high-risk groups.' },
+  4: { correct: 'Meningococcal ACWY has a specific 2-dose adolescent schedule: first dose at 11–12 years and a booster at age 16. Tdap is a single dose at 11–12 years with no routine adolescent booster.', wrong: 'The MenACWY vaccine follows a 2-dose adolescent schedule (11–12 yr + 16 yr booster). Tdap is a single dose without a routine booster.' }
+};
+
+function checkQuiz() {
+  const cards = document.querySelectorAll('.quiz-card');
+  let score = 0;
+  let total = cards.length;
+  let allAnswered = true;
+
+  cards.forEach((card, i) => {
+    const selected = card.querySelector('.quiz-option.selected');
+    if (!selected) { allAnswered = false; return; }
+
+    const correct = card.dataset.correct;
+    const fb = card.querySelector('.quiz-feedback');
+    card.classList.add('answered');
+
+    card.querySelectorAll('.quiz-option').forEach(o => {
+      o.classList.add('disabled');
+      if (o.dataset.value === correct) o.classList.add('correct');
+    });
+
+    if (selected.dataset.value === correct) {
+      score++;
+      fb.className = 'quiz-feedback show correct-fb';
+      fb.textContent = explanations[i+1].correct;
+    } else {
+      selected.classList.add('wrong');
+      fb.className = 'quiz-feedback show wrong-fb';
+      fb.textContent = explanations[i+1].wrong;
+    }
+  });
+
+  if (!allAnswered) {
+    alert('Please select an answer for each question before checking.');
+    return;
+  }
+
+  const bar = document.getElementById('scoreBar');
+  const txt = document.getElementById('scoreText');
+  bar.style.display = 'block';
+  const pct = Math.round((score/total)*100);
+  txt.textContent = `You scored ${score} / ${total} (${pct}%)`;
+  txt.style.color = score === total ? 'var(--c-quiz-correct)' : score >= total/2 ? 'var(--c-amber)' : 'var(--c-quiz-wrong)';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-card').forEach(card => {
+    card.classList.remove('answered');
+    card.querySelectorAll('.quiz-option').forEach(o => {
+      o.classList.remove('selected','correct','wrong','disabled');
+    });
+    const fb = card.querySelector('.quiz-feedback');
+    fb.className = 'quiz-feedback';
+    fb.textContent = '';
+  });
+  document.getElementById('scoreBar').style.display = 'none';
+}
+</script>
+
+<div id="global-tooltip"></div>
+<script>
+(function() {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+  var targets = [];
+  document.querySelectorAll('.hero-stat .stat-number').forEach(function(el) {
+    var txt = el.textContent.trim();
+    var num = parseInt(txt);
+    if (!isNaN(num) && txt === String(num)) {
+      targets.push({ el: el, end: num });
+      el.textContent = '0';
+    }
+  });
+  if (!targets.length) return;
+  var played = false;
+  var obs = new IntersectionObserver(function(entries) {
+    if (played || !entries[0].isIntersecting) return;
+    played = true;
+    targets.forEach(function(t) {
+      var start = null;
+      var dur = 900;
+      function tick(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        t.el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * t.end);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  var heroStats = document.querySelector('.hero-stats');
+  if (heroStats) obs.observe(heroStats);
+})();
+
+(function() {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.age-band').forEach(function(band, i) {
+      band.style.opacity = '0';
+      band.style.transform = 'translateY(10px)';
+      band.style.transition = 'opacity 0.35s ease ' + (i * 0.04) + 's, transform 0.35s ease ' + (i * 0.04) + 's';
+      observer.observe(band);
+    });
+  }
+})();
+
+(function() {
+  var tip = document.getElementById('global-tooltip');
+  document.querySelectorAll('.tooltip-trigger').forEach(function(el) {
+    el.addEventListener('mouseenter', function() {
+      tip.textContent = el.dataset.tooltip;
+      tip.style.display = 'block';
+      var r = el.getBoundingClientRect();
+      var tipW = 260;
+      var left = r.left + r.width / 2 - tipW / 2;
+      left = Math.max(8, Math.min(left, window.innerWidth - tipW - 8));
+      tip.style.left = left + 'px';
+      tip.style.top = (r.top - tip.offsetHeight - 12) + 'px';
+      // recalc after render for accurate height
+      tip.style.top = (r.top - tip.offsetHeight - 12) + 'px';
+    });
+    el.addEventListener('mouseleave', function() {
+      tip.style.display = 'none';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
